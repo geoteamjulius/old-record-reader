@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Record Reader – read and translate your ancestors' handwriting</title>
+<meta name="description" content="Upload a photo of an old German Kurrent letter or a parish record. Get a transcription, an English translation and a table of family facts, with uncertain names clearly marked. Done by AI, pay per page.">
+<style>
+  :root{--ink:#1f1b16;--muted:#5d554b;--paper:#faf7f1;--line:#e4dccd;--accent:#7a3e1d;--accent-2:#f1e6d6}
+  *{box-sizing:border-box}
+  body{margin:0;font:17px/1.6 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+  .brand{font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:40px;line-height:1.15;margin:16px 0 12px}
+  h2{font-size:26px;margin:0 0 12px}
+  section{padding:36px 0;border-bottom:1px solid var(--line)}
+  p.lead{font-size:20px;color:var(--muted);margin:0 0 24px}
+  .sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  form.wl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  form.wl input[type=email]{flex:1 1 260px;padding:12px 14px;font-size:16px;border:1px solid #c9bda9;border-radius:6px;background:#fff}
+  form.wl button{padding:12px 20px;font-size:16px;font-weight:600;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer}
+  form.wl button:disabled{opacity:.6;cursor:default}
+  .small{font-size:14px;color:var(--muted)}
+  .msg{font-size:15px;min-height:1.4em;margin:4px 0 0}
+  ul.langs{padding-left:20px;margin:0}
+  ol.steps{padding-left:22px}
+  table{border-collapse:collapse;width:100%;max-width:420px}
+  td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .note{background:var(--accent-2);border-radius:8px;padding:16px 20px}
+  .demo{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;font-size:15px}
+  .demo .unsure{background:#fff1b8;border-bottom:2px dotted #b08900}
+  details{margin:0 0 10px}
+  summary{cursor:pointer;font-weight:600}
+  footer{padding:28px 0 48px;font-size:14px;color:var(--muted)}
+  a{color:var(--accent)}
+  @media (max-width:520px){h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">Old Record Reader</div>
+    <h1>Read your ancestors' handwriting.</h1>
+    <p class="lead">Send a photo of an old letter or a parish record. You get the text in the original language, an English translation, and a table of family facts: names, dates, places, parents and witnesses. Names the AI is not sure about are clearly marked.</p>
+    <p class="sans"><strong>We are opening soon.</strong> Join the list and your first page is free when we launch. No subscription, no account.</p>
+    <form class="wl sans" data-endpoint="" novalidate>
+      <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <input type="hidden" name="source" value="hero">
+      <button type="submit">Get my free page</button>
+    </form>
+    <p class="msg sans" role="status"></p>
+    <p class="small sans">We use your email only to tell you when we open and to send your free page. One or two emails, then nothing unless you order.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>What you get for each page</h2>
+    <div class="demo sans">
+      <p><strong>Transcription</strong> (as written, spelling kept): “… den 14<sup>ten</sup> März 1859 ist geboren … Sohn des Bauern Johann <span class="unsure" title="uncertain: Wenzel / Wendel">Wenzel [?]</span> aus <span class="unsure" title="uncertain: Hohendorf / Hohenhof">Hohendorf [?]</span> …”</p>
+      <p><strong>English translation:</strong> “… on the 14th of March 1859 was born … son of the farmer Johann Wenzel [?] from Hohendorf [?] …”</p>
+      <p><strong>Family facts:</strong> child · birth date · father, occupation · mother · place · godparents · priest – each with a confidence mark and the other possible readings.</p>
+      <p class="small">Illustration of the format, not a real customer record.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Scripts and records</h2>
+    <ul class="langs">
+      <li>German Kurrent and Sütterlin: letters, church books, civil records</li>
+      <li>Parish lists and registers from historic Lithuania (Latin and Polish formulas, local surnames)</li>
+    </ul>
+    <p>Latin, Polish and Russian (before 1918) church and civil records are next. Tell us what you have when you join the list – we test those first.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it will work</h2>
+    <ol class="steps">
+      <li>Upload a photo or scan (JPG, PNG or PDF). Add the family names and villages you already know – it helps the reading.</li>
+      <li>Our AI reads the handwriting, translates it and fills in the facts table. Uncertain words are marked, with alternatives.</li>
+      <li>You get the result on screen and by email. If a page is unreadable, you are not charged.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Planned prices</h2>
+    <table class="sans">
+      <tr><th>First page</th><td>Free</td></tr>
+      <tr><th>1 page</th><td>$9</td></tr>
+      <tr><th>5 pages</th><td>$29</td></tr>
+      <tr><th>20 pages</th><td>$89</td></tr>
+    </table>
+    <p class="small sans">Pay per page, no subscription. Not happy with a page? We refund it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="note">
+      <h2>Honest notes</h2>
+      <ul>
+        <li>This is done by AI (Claude by Anthropic), not by a human translator. We tell you where the AI is unsure.</li>
+        <li>Names and places are the hardest part. In our own tests, the running text read well, but some surnames and village names needed a second look – that is why we mark them.</li>
+        <li>Not a certified translation. Do not use it for immigration, court or other official purposes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>How accurate is it?</summary>
+      <p>In our test on three German handwritten documents (1813–1916), the AI got 81% to 99% of words right, depending on the hand. On a 1902 Lithuanian parish list, given names were about 94% right; surnames were the weak spot – 68% exactly right when the reader was given other surnames from the same parish, and the rest were close but marked as uncertain. We will publish updated numbers as we test more record types.</p>
+    </details>
+    <details><summary>What happens to my images?</summary>
+      <p>They are used only to make your result and are deleted after 30 days. We do not sell or share them.</p>
+    </details>
+    <details><summary>Why not just use a free tool?</summary>
+      <p>Free transcription tools give you raw text, usually after you create an account. We add the English translation and a ready family-facts table, and we flag the names you should double-check.</p>
+    </details>
+    <details><summary>Who is behind this?</summary>
+      <p>MB Geoteam, a small company in Lithuania. The service itself is run with AI, and we say so everywhere it is used.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Get your first page free</h2>
+    <form class="wl sans" data-endpoint="" novalidate>
+      <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <input type="hidden" name="source" value="bottom">
+      <button type="submit">Join the list</button>
+    </form>
+    <p class="msg sans" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Old Record Reader is a working name of MB Geoteam (Geoteam, MB), company code 307156072, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania.</p>
+    <p><strong>Privacy:</strong> the email form collects only your email address, to tell you when we open and send your free page. You can ask us to delete it at any time by replying to any of our emails. Controller: MB Geoteam (details above).</p>
+  </div>
+</footer>
+
+<script>
+// Waitlist form. The endpoint is set once the form backend exists; until then the form says so honestly.
+document.querySelectorAll('form.wl').forEach(function (f) {
+  var msg = f.nextElementSibling;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; return; }
+    var url = f.getAttribute('data-endpoint');
+    if (!url) { msg.textContent = 'The list is not open yet – please check back in a few days.'; return; }
+    var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Sending…';
+    fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); msg.textContent = "Thank you – you're on the list. We'll email you when we open."; f.reset(); })
+      .catch(function () { msg.textContent = 'Something went wrong. Please try again later.'; })
+      .finally(function () { btn.disabled = false; });
+  });
+});
+</script>
+</body>
+</html>
