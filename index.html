@@ -44,7 +44,7 @@
     <h1>Read your ancestors' handwriting.</h1>
     <p class="lead">Send a photo of an old letter or a parish record. You get the text in the original language, an English translation, and a table of family facts: names, dates, places, parents and witnesses. Names the AI is not sure about are clearly marked.</p>
     <p class="sans"><strong>We are opening soon.</strong> Join the list and your first page is free when we launch. No subscription, no account.</p>
-    <form class="wl sans" data-endpoint="" novalidate>
+    <form class="wl sans" data-endpoint="" data-key="" novalidate>
       <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <input type="hidden" name="source" value="hero">
@@ -137,7 +137,7 @@
 <section>
   <div class="wrap">
     <h2>Get your first page free</h2>
-    <form class="wl sans" data-endpoint="" novalidate>
+    <form class="wl sans" data-endpoint="" data-key="" novalidate>
       <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <input type="hidden" name="source" value="bottom">
@@ -156,7 +156,7 @@
 </footer>
 
 <script>
-// Waitlist form. The endpoint is set once the form backend exists; until then the form says so honestly.
+// Waitlist form. Endpoint and public form key (Web3Forms) are set once the form backend exists; until then the form says so honestly.
 document.querySelectorAll('form.wl').forEach(function (f) {
   var msg = f.nextElementSibling;
   f.addEventListener('submit', function (e) {
@@ -166,7 +166,8 @@ document.querySelectorAll('form.wl').forEach(function (f) {
     var url = f.getAttribute('data-endpoint');
     if (!url) { msg.textContent = 'The list is not open yet – please check back in a few days.'; return; }
     var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Sending…';
-    fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+    var fd = new FormData(f); var key = f.getAttribute('data-key'); if (key) { fd.append('access_key', key); fd.append('subject', 'Old Record Reader waitlist'); }
+    fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
       .then(function (r) { if (!r.ok) throw new Error(r.status); msg.textContent = "Thank you – you're on the list. We'll email you when we open."; f.reset(); })
       .catch(function () { msg.textContent = 'Something went wrong. Please try again later.'; })
       .finally(function () { btn.disabled = false; });
