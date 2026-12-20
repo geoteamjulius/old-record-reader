@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://geoteamjulius.github.io/old-record-reader/sitemap.xml
