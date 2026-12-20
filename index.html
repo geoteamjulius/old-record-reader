@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Old Record Reader – read and translate your ancestors' handwriting</title>
-<meta name="description" content="Upload a photo of an old German Kurrent letter or a parish record. Get a transcription, an English translation and a table of family facts, with uncertain names clearly marked. Done by AI, pay per page.">
+<meta name="description" content="Upload a photo of an old German Kurrent letter or a parish record. Get a transcription, an English translation and a table of family facts, with uncertain names clearly marked. Done by AI. First page free.">
 <link rel="canonical" href="https://geoteamjulius.github.io/old-record-reader/">
 <style>
   :root{--ink:#1f1b16;--muted:#5d554b;--paper:#faf7f1;--line:#e4dccd;--accent:#7a3e1d;--accent-2:#f1e6d6}
@@ -18,14 +18,18 @@
   section{padding:36px 0;border-bottom:1px solid var(--line)}
   p.lead{font-size:20px;color:var(--muted);margin:0 0 24px}
   .sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  form.wl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-  form.wl fieldset{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0;width:100%}
-  form.wl fieldset:disabled input{opacity:.6}
-  form.wl input[name=record]{flex:1 1 100%}
-  form.wl input[type=email]{flex:1 1 260px}
-  form.wl input{padding:12px 14px;font-size:16px;border:1px solid #c9bda9;border-radius:6px;background:#fff}
-  form.wl button{padding:12px 20px;font-size:16px;font-weight:600;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer}
-  form.wl button:disabled{opacity:.6;cursor:default}
+  form.up{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:8px 0}
+  form.up fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}
+  form.up fieldset:disabled{opacity:.6}
+  form.up label{display:grid;gap:5px;font-size:15px;font-weight:600}
+  form.up label span{font-weight:400;color:var(--muted)}
+  form.up label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  form.up label.check input{margin-top:5px;width:18px;height:18px;flex:none}
+  form.up input[type=email],form.up input[type=file],form.up select,form.up textarea{width:100%;padding:12px 14px;font:16px/1.4 system-ui,sans-serif;border:1px solid #c9bda9;border-radius:6px;background:#fff;color:var(--ink)}
+  form.up textarea{min-height:64px;resize:vertical}
+  form.up button,a.btn{display:inline-block;padding:13px 22px;font:600 16px/1.2 system-ui,sans-serif;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;justify-self:start}
+  form.up button:disabled{opacity:.6;cursor:default}
+  form.up :focus-visible,a.btn:focus-visible{outline:3px solid #d9a066;outline-offset:2px}
   .small{font-size:14px;color:var(--muted)}
   .msg{font-size:15px;min-height:1.4em;margin:4px 0 0}
   ul.langs{padding-left:20px;margin:0}
@@ -48,18 +52,25 @@
     <div class="brand">Old Record Reader</div>
     <h1>Read your ancestors' handwriting.</h1>
     <p class="lead">Send a photo of an old letter or a parish record. You get the text in the original language, an English translation, and a table of family facts: names, dates, places, parents and witnesses. Names the AI is not sure about are clearly marked.</p>
-    <p class="sans"><strong>We are opening soon.</strong> Your first page will be free when we launch. No subscription, no account.</p>
-    <form class="wl sans" data-endpoint="https://api.web3forms.com/submit" data-key="285b7436-b106-4ad6-8e6f-5f98732a97e9" method="post" novalidate>
+    <p class="sans"><strong>Your first page is free.</strong> No account, no card, no subscription.</p>
+    <form class="up sans" id="read" data-endpoint="https://script.google.com/macros/s/AKfycbxTrbvJH4HylGjOHfmYzMQFzPbJHY8rAnA5_eS7Vs3ZoWXVlpgUtY_E5cfECPtlCTXp/exec" method="post" novalidate>
       <fieldset disabled>
-      <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
-      <input type="text" name="record" maxlength="200" placeholder="What do you have? (optional) e.g. 1890 Polish baptism record" aria-label="What kind of record or letter do you have? Optional">
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <input type="hidden" name="source" value="hero">
-      <button type="submit">Get my free page</button>
+      <label>Photo or scan of one page
+        <input type="file" name="page" accept="image/*" required>
+        <span>JPG or PNG, taken straight from above in good light. For a PDF, send a screenshot of the page.</span></label>
+      <label>Language, if you know it
+        <select name="language"><option>Not sure</option><option>German</option><option>Russian</option><option>Other</option></select></label>
+      <label>Family names and villages you already know <span>(optional, helps the reading)</span>
+        <textarea name="names" maxlength="1500" placeholder="e.g. Wenzel, Hohendorf"></textarea></label>
+      <label>Email for the result
+        <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="agree" required><span>I may share this page, and I agree to the <a href="terms.html">terms</a> and to AI reading it as described in the <a href="terms.html#privacy">privacy notice</a>.</span></label>
+      <button type="submit">Read my page for free</button>
       </fieldset>
     </form>
-    <p class="msg sans" role="status">Sign-up needs JavaScript. Please enable it and reload the page.</p>
-    <p class="small sans">We use your email only to tell you when we open and to send your free page. One or two emails, then nothing unless you order.</p>
+    <p class="msg sans" role="status">The form needs JavaScript. Please enable it and reload the page.</p>
+    <p class="small sans">You get a PDF by email, normally the same day and at the latest within two days. One free page per person.</p>
   </div>
 </header>
 
@@ -71,7 +82,8 @@
       <p><strong>Transcription</strong> (as written, spelling kept): “… den 14<sup>ten</sup> März 1859 ist geboren … Sohn des Bauern Johann <span class="unsure" title="uncertain: Wenzel / Wendel">Wenzel [?]</span> aus <span class="unsure" title="uncertain: Hohendorf / Hohenhof">Hohendorf [?]</span> …”</p>
       <p><strong>English translation:</strong> “… on the 14th of March 1859 was born … son of the farmer Johann Wenzel [?] from Hohendorf [?] …”</p>
       <p><strong>Family facts:</strong> child · birth date · father, occupation · mother · place · godparents · priest – each with a confidence mark and the other possible readings.</p>
-      <p class="small">Illustration of the format, not a real customer record.</p>
+      <p class="small">Illustration of the format, not a real record.</p>
+      <p><a href="sample/letter-from-texas-1859.pdf">See a complete real result (PDF)</a>: a letter sent home from Texas in 1859, exactly as the AI read it, mistakes included.</p>
     </div>
   </div>
 </section>
@@ -84,24 +96,24 @@
       <li>Russian-language birth, marriage and death records from the Russian Empire, before 1918 (paragraph and table forms)</li>
     </ul>
     <p><strong>Not offered yet: lists of names</strong>, such as parish or household lists. In our tests the AI got only about half of the surnames in such lists exactly right, and that is not good enough to sell.</p>
-    <p>Polish civil records and Latin church books written as running text are next. Tell us what you have when you join the list – we test those first.</p>
+    <p>Polish civil records and Latin church books written as running text are not fully tested yet. You can send one as your free page: you will see how well it reads before you pay for anything.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>How it will work</h2>
+    <h2>How it works</h2>
     <ol class="steps">
-      <li>Upload a photo or scan (JPG, PNG or PDF). Add the family names and villages you already know – it helps the reading.</li>
+      <li>Upload a photo or scan. Add the family names and villages you already know – it helps the reading.</li>
       <li>Our AI reads the handwriting, translates it and fills in the facts table. Uncertain words are marked, with alternatives.</li>
-      <li>You get the result on screen and by email. If a page is unreadable, you are not charged.</li>
+      <li>You get the result as a PDF by email. If a page is unreadable, you are not charged.</li>
     </ol>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Planned prices</h2>
+    <h2>Prices</h2>
     <table class="sans">
       <tr><th>First page</th><td>Free</td></tr>
       <tr><th>1 page</th><td>$9</td></tr>
@@ -109,6 +121,7 @@
       <tr><th>20 pages</th><td>$89</td></tr>
     </table>
     <p class="small sans">Pay per page, no subscription. Not happy with a page? We refund it.</p>
+    <p class="sans"><strong>Today you can order the free page.</strong> Card payment for more pages is being set up. If you want more pages read, reply to the email with your free result and we will write to you when you can order.</p>
   </div>
 </section>
 
@@ -132,7 +145,7 @@
       <p>Our latest test (December 2026) used the same automatic process you will get. On two German letters (1859 and 1916) it got 93% and 96% of words right; an earlier test on a small 1813 microfilm image gave 81%. Lists of names are much harder, so we do not offer them yet. On six pages of a 1902 Lithuanian parish list (141 surnames), with other surnames from the parish supplied, 53% of surnames were exactly right, 36% were off by one or two letters and 11% were wrong. None of the misread surnames was shown as certain. On six Russian-language records (1891–1907) from a teaching site, 16 of 17 surnames matched the published transcription, but two patronymics were misread. That handwriting was clear, so expect more errors on difficult pages. We will publish updated numbers as we test more record types.</p>
     </details>
     <details><summary>What happens to my images?</summary>
-      <p>They are used only to make your result and are deleted after 30 days. We do not sell or share them.</p>
+      <p>They are used only to make your result and are deleted from our systems about 30 days after you send them. We do not sell them. The AI reading is done by Anthropic, and the form and email run on Google. Details are in the <a href="terms.html#privacy">privacy notice</a>.</p>
     </details>
     <details><summary>Why not just use a free tool?</summary>
       <p>Free transcription tools give you raw text, usually after you create an account. We add the English translation and a ready family-facts table, and we flag the names you should double-check.</p>
@@ -146,16 +159,8 @@
 <section>
   <div class="wrap">
     <h2>Get your first page free</h2>
-    <form class="wl sans" data-endpoint="https://api.web3forms.com/submit" data-key="285b7436-b106-4ad6-8e6f-5f98732a97e9" method="post" novalidate>
-      <fieldset disabled>
-      <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
-      <input type="text" name="record" maxlength="200" placeholder="What do you have? (optional) e.g. 1890 Polish baptism record" aria-label="What kind of record or letter do you have? Optional">
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <input type="hidden" name="source" value="bottom">
-      <button type="submit">Join the list</button>
-      </fieldset>
-    </form>
-    <p class="msg sans" role="status">Sign-up needs JavaScript. Please enable it and reload the page.</p>
+    <p>One photo, your email address, and the result comes back as a PDF.</p>
+    <p><a class="btn" href="#read">Read my page for free</a></p>
   </div>
 </section>
 </main>
@@ -164,34 +169,66 @@
   <div class="wrap">
     <p>Old Record Reader is a working name of MB Geoteam (Geoteam, MB), company code 307156072, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania.</p>
     <p><strong>Free guides:</strong> <a href="guides/lithuanian-parish-records.html">How to read Lithuanian parish records (Latin, Polish, Russian glossary)</a> · <a href="guides/german-kurrent-handwriting.html">How to read old German handwriting (Kurrent and Sütterlin)</a> · <a href="guides/polish-russian-vital-records.html">How to read Polish and Russian vital records</a></p>
-    <p><strong>Privacy:</strong> the email form collects your email address and, if you fill it in, a short note about your record. If you came from one of our ads, it also notes which ad. We use them to tell you when we open, send your free page and decide which record types to test first. The form is handled for us by <a href="https://web3forms.com/privacy">Web3Forms</a>, a service run from India on Amazon Web Services. It delivers your entry to our inbox, may record your IP address, browser and the time of sending, and checks entries for spam, for which it may pass your IP and email address to spam-filter providers. It deletes stored entries after three years by default. You can ask us to delete your data at any time by replying to any of our emails, or by sending the form again with the word “delete” in the second field. Controller: MB Geoteam (details above).</p>
+    <p><a href="terms.html">Terms</a> · <a href="terms.html#privacy">Privacy notice</a></p>
   </div>
 </footer>
 
 <script>
-// Waitlist form. data-key is the public Web3Forms form key (made for client-side use). Without JavaScript the form stays disabled and says so.
-// ?src=... in our own ad links tells us which ad led to a sign-up. Read from the address only; nothing is stored on the visitor's device.
-var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
-if (!/^[a-z0-9-]{1,20}$/.test(src)) src = '';
-document.querySelectorAll('form.wl').forEach(function (f) {
-  if (src) f.source.value += ' / ' + src;
-  var msg = f.nextElementSibling;
-  if (!f.getAttribute('data-endpoint')) return;
-  f.querySelector('fieldset').disabled = false; msg.textContent = '';
+// Upload form. The picture is shrunk in the browser, then sent to our own Google Apps Script, which emails it to us.
+// ?src=... in our own ad links tells us which ad led to an upload. Read from the address only; nothing is stored on the visitor's device.
+(function () {
+  var f = document.getElementById('read'), msg = f.nextElementSibling, set = f.querySelector('fieldset');
+  var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+  if (!/^[a-z0-9-]{1,20}$/.test(src)) src = 'site';
+  set.disabled = false; msg.textContent = '';
+  var ERR = {
+    email: 'Please enter a valid email address.',
+    size: 'This picture is too large. Please send a smaller one.',
+    type: 'We could not open this file. Please send a JPG or PNG picture.',
+    limit: 'We have reached today\u2019s limit of free pages. Please try again tomorrow.',
+    busy: 'Many people are sending pages right now. Please try again in a minute.'
+  };
+  function toJpeg(file) {
+    return new Promise(function (ok, fail) {
+      var u = URL.createObjectURL(file), img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(u); fail(new Error('type')); };
+      img.onload = function () {
+        var k = Math.min(1, 4000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        if (Math.max(c.width, c.height) < 600) return fail(new Error('small'));
+        ok(c.toDataURL('image/jpeg', 0.88).split(',')[1]);
+      };
+      img.src = u;
+    });
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = f.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; return; }
-    var url = f.getAttribute('data-endpoint');
-    var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Sending…';
-    var fd = new FormData(f); var key = f.getAttribute('data-key'); if (key) { fd.append('access_key', key); fd.append('subject', 'Old Record Reader waitlist'); }
-    fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { if (!d.success) throw new Error('rejected'); msg.textContent = "Thank you – you're on the list. We'll email you when we open."; f.reset(); })
-      .catch(function () { msg.textContent = 'Something went wrong. Please try again later.'; })
-      .finally(function () { btn.disabled = false; });
+    var file = f.page.files[0], email = f.email.value.trim();
+    if (!file) { msg.textContent = 'Please choose a photo of your page.'; f.page.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = ERR.email; f.email.focus(); return; }
+    if (!f.agree.checked) { msg.textContent = 'Please tick the box to agree to the terms.'; f.agree.focus(); return; }
+    set.disabled = true; msg.textContent = 'Sending your page…';
+    toJpeg(file).then(function (data) {
+      return fetch(f.getAttribute('data-endpoint'), {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ email: email, language: f.language.value, names: f.names.value, website: f.website.value, agree: true, source: src, type: 'image/jpeg', data: data })
+      });
+    }).then(function (r) { if (!r.ok) throw new Error('net'); return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.error);
+        f.reset();
+        msg.textContent = 'Thank you, we have your page' + (d.id ? ' (reference ' + d.id + ')' : '') + '. The result will come to ' + email + ', normally today and at the latest within two days. Please check your spam folder too.';
+      })
+      .catch(function (err) {
+        msg.textContent = err.message === 'small' ? 'This picture is too small to read. Please send a sharper photo of the whole page.'
+          : ERR[err.message] || 'Something went wrong and your page was not sent. Please try again later.';
+      })
+      .finally(function () { set.disabled = false; msg.scrollIntoView({ block: 'nearest' }); });
   });
-});
+})();
 </script>
 </body>
 </html>
