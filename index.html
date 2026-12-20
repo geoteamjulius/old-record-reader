@@ -164,13 +164,17 @@
   <div class="wrap">
     <p>Old Record Reader is a working name of MB Geoteam (Geoteam, MB), company code 307156072, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania.</p>
     <p><strong>Free guides:</strong> <a href="guides/lithuanian-parish-records.html">How to read Lithuanian parish records (Latin, Polish, Russian glossary)</a> · <a href="guides/german-kurrent-handwriting.html">How to read old German handwriting (Kurrent and Sütterlin)</a> · <a href="guides/polish-russian-vital-records.html">How to read Polish and Russian vital records</a></p>
-    <p><strong>Privacy:</strong> the email form collects your email address and, if you fill it in, a short note about your record. We use them to tell you when we open, send your free page and decide which record types to test first. The form is handled for us by <a href="https://web3forms.com/privacy">Web3Forms</a>, a service run from India on Amazon Web Services. It delivers your entry to our inbox, may record your IP address, browser and the time of sending, and checks entries for spam, for which it may pass your IP and email address to spam-filter providers. It deletes stored entries after three years by default. You can ask us to delete your data at any time by replying to any of our emails, or by sending the form again with the word “delete” in the second field. Controller: MB Geoteam (details above).</p>
+    <p><strong>Privacy:</strong> the email form collects your email address and, if you fill it in, a short note about your record. If you came from one of our ads, it also notes which ad. We use them to tell you when we open, send your free page and decide which record types to test first. The form is handled for us by <a href="https://web3forms.com/privacy">Web3Forms</a>, a service run from India on Amazon Web Services. It delivers your entry to our inbox, may record your IP address, browser and the time of sending, and checks entries for spam, for which it may pass your IP and email address to spam-filter providers. It deletes stored entries after three years by default. You can ask us to delete your data at any time by replying to any of our emails, or by sending the form again with the word “delete” in the second field. Controller: MB Geoteam (details above).</p>
   </div>
 </footer>
 
 <script>
 // Waitlist form. data-key is the public Web3Forms form key (made for client-side use). Without JavaScript the form stays disabled and says so.
+// ?src=... in our own ad links tells us which ad led to a sign-up. Read from the address only; nothing is stored on the visitor's device.
+var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+if (!/^[a-z0-9-]{1,20}$/.test(src)) src = '';
 document.querySelectorAll('form.wl').forEach(function (f) {
+  if (src) f.source.value += ' / ' + src;
   var msg = f.nextElementSibling;
   if (!f.getAttribute('data-endpoint')) return;
   f.querySelector('fieldset').disabled = false; msg.textContent = '';
