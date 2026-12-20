@@ -49,16 +49,16 @@
     <h1>Read your ancestors' handwriting.</h1>
     <p class="lead">Send a photo of an old letter or a parish record. You get the text in the original language, an English translation, and a table of family facts: names, dates, places, parents and witnesses. Names the AI is not sure about are clearly marked.</p>
     <p class="sans"><strong>We are opening soon.</strong> Your first page will be free when we launch. No subscription, no account.</p>
-    <form class="wl sans" data-endpoint="" data-key="" method="post" novalidate>
+    <form class="wl sans" data-endpoint="https://api.web3forms.com/submit" data-key="285b7436-b106-4ad6-8e6f-5f98732a97e9" method="post" novalidate>
       <fieldset disabled>
       <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
       <input type="text" name="record" maxlength="200" placeholder="What do you have? (optional) e.g. 1890 Polish baptism record" aria-label="What kind of record or letter do you have? Optional">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <input type="hidden" name="source" value="hero">
       <button type="submit">Get my free page</button>
       </fieldset>
     </form>
-    <p class="msg sans" role="status">Sign-up is not open yet. Please check back soon.</p>
+    <p class="msg sans" role="status">Sign-up needs JavaScript. Please enable it and reload the page.</p>
     <p class="small sans">We use your email only to tell you when we open and to send your free page. One or two emails, then nothing unless you order.</p>
   </div>
 </header>
@@ -146,16 +146,16 @@
 <section>
   <div class="wrap">
     <h2>Get your first page free</h2>
-    <form class="wl sans" data-endpoint="" data-key="" method="post" novalidate>
+    <form class="wl sans" data-endpoint="https://api.web3forms.com/submit" data-key="285b7436-b106-4ad6-8e6f-5f98732a97e9" method="post" novalidate>
       <fieldset disabled>
       <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address">
       <input type="text" name="record" maxlength="200" placeholder="What do you have? (optional) e.g. 1890 Polish baptism record" aria-label="What kind of record or letter do you have? Optional">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <input type="hidden" name="source" value="bottom">
       <button type="submit">Join the list</button>
       </fieldset>
     </form>
-    <p class="msg sans" role="status">Sign-up is not open yet. Please check back soon.</p>
+    <p class="msg sans" role="status">Sign-up needs JavaScript. Please enable it and reload the page.</p>
   </div>
 </section>
 </main>
@@ -164,12 +164,12 @@
   <div class="wrap">
     <p>Old Record Reader is a working name of MB Geoteam (Geoteam, MB), company code 307156072, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania.</p>
     <p><strong>Free guides:</strong> <a href="guides/lithuanian-parish-records.html">How to read Lithuanian parish records (Latin, Polish, Russian glossary)</a> · <a href="guides/german-kurrent-handwriting.html">How to read old German handwriting (Kurrent and Sütterlin)</a> · <a href="guides/polish-russian-vital-records.html">How to read Polish and Russian vital records</a></p>
-    <p><strong>Privacy:</strong> the email form collects your email address and, if you fill it in, a short note about your record. We use them to tell you when we open, send your free page and decide which record types to test first. You can ask us to delete it at any time by replying to any of our emails. Controller: MB Geoteam (details above).</p>
+    <p><strong>Privacy:</strong> the email form collects your email address and, if you fill it in, a short note about your record. We use them to tell you when we open, send your free page and decide which record types to test first. The form is handled for us by <a href="https://web3forms.com/privacy">Web3Forms</a>, a service run from India on Amazon Web Services. It delivers your entry to our inbox, may record your IP address, browser and the time of sending, and checks entries for spam, for which it may pass your IP and email address to spam-filter providers. It deletes stored entries after three years by default. You can ask us to delete your data at any time by replying to any of our emails, or by sending the form again with the word “delete” in the second field. Controller: MB Geoteam (details above).</p>
   </div>
 </footer>
 
 <script>
-// Waitlist form. Endpoint and public form key (Web3Forms) are set once the form backend exists; until then the form stays disabled and says so.
+// Waitlist form. data-key is the public Web3Forms form key (made for client-side use). Without JavaScript the form stays disabled and says so.
 document.querySelectorAll('form.wl').forEach(function (f) {
   var msg = f.nextElementSibling;
   if (!f.getAttribute('data-endpoint')) return;
@@ -182,7 +182,8 @@ document.querySelectorAll('form.wl').forEach(function (f) {
     var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = 'Sending…';
     var fd = new FormData(f); var key = f.getAttribute('data-key'); if (key) { fd.append('access_key', key); fd.append('subject', 'Old Record Reader waitlist'); }
     fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); msg.textContent = "Thank you – you're on the list. We'll email you when we open."; f.reset(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (!d.success) throw new Error('rejected'); msg.textContent = "Thank you – you're on the list. We'll email you when we open."; f.reset(); })
       .catch(function () { msg.textContent = 'Something went wrong. Please try again later.'; })
       .finally(function () { btn.disabled = false; });
   });
