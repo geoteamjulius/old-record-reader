@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – Old Record Reader</title>
+<meta name="description" content="Send a message to Old Record Reader: questions, problems with a result, refunds or your personal data.">
+<link rel="canonical" href="https://geoteamjulius.github.io/old-record-reader/contact.html">
+<style>
+  :root{--ink:#1f1b16;--muted:#5d554b;--paper:#faf7f1;--line:#e4dccd;--accent:#7a3e1d}
+  *{box-sizing:border-box}
+  body{margin:0;font:17px/1.65 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 20px 60px}
+  .brand{font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+  a{color:var(--accent)}.brand a{text-decoration:none}
+  h1{font-size:34px;line-height:1.2;margin:16px 0 8px}
+  .small{font-size:14px;color:var(--muted)}
+  form,.msg{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0 8px}
+  fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}
+  fieldset:disabled{opacity:.6}
+  label{display:grid;gap:5px;font-size:15px;font-weight:600}
+  label span{font-weight:400;color:var(--muted)}
+  input,textarea{width:100%;padding:12px 14px;font:16px/1.4 system-ui,sans-serif;border:1px solid #c9bda9;border-radius:6px;background:#fff;color:var(--ink)}
+  textarea{min-height:140px;resize:vertical}
+  button{padding:13px 22px;font:600 16px/1.2 system-ui,sans-serif;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;justify-self:start}
+  :focus-visible{outline:3px solid #d9a066;outline-offset:2px}
+  .msg{font-size:15px;min-height:1.4em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="./">Old Record Reader</a></div>
+  <h1>Contact us</h1>
+  <p>Ask a question, report a problem with a result, or make a request about your personal data. If you already have an email from us, you can simply reply to it.</p>
+  <p>Messages are read and answered by AI (Claude by Anthropic) working for MB Geoteam. We answer by email, normally within two days. To have a page read, please use the <a href="./#read">page form</a>, because pictures cannot be attached here.</p>
+  <form id="contact" data-key="285b7436-b106-4ad6-8e6f-5f98732a97e9" method="post" novalidate>
+    <fieldset disabled>
+      <label>Your email, so that we can answer
+        <input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+      <label>Page reference <span>(optional, if your message is about a page you sent)</span>
+        <input type="text" name="reference" maxlength="40"></label>
+      <label>Message
+        <textarea name="message" maxlength="4000" required></textarea></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <button type="submit">Send message</button>
+    </fieldset>
+  </form>
+  <p class="msg" role="status">The form needs JavaScript. Please enable it and reload the page, or write to the postal address below.</p>
+  <p class="small">The form is delivered to us by Web3Forms. See the <a href="terms.html#privacy">privacy notice</a>.</p>
+  <p class="small">Geoteam, MB, company code 307156072, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania.</p>
+</div>
+<script>
+// data-key is the public Web3Forms form key, made for use in web pages.
+(function () {
+  var f = document.getElementById('contact'), set = f.querySelector('fieldset'), msg = document.querySelector('.msg');
+  set.disabled = false; msg.textContent = '';
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; f.email.focus(); return; }
+    if (!f.message.value.trim()) { msg.textContent = 'Please write a message.'; f.message.focus(); return; }
+    var fd = new FormData(f);
+    fd.append('access_key', f.getAttribute('data-key'));
+    fd.append('subject', 'ORR message');
+    set.disabled = true; msg.textContent = 'Sending…';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (!d.success) throw new Error('rejected'); f.reset(); msg.textContent = 'Thank you, we have your message. We will answer to ' + email + '. Please check your spam folder too.'; })
+      .catch(function () { msg.textContent = 'Something went wrong and your message was not sent. Please try again later.'; })
+      .finally(function () { set.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
