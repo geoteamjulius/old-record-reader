@@ -39,6 +39,9 @@
   td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
   .note{background:var(--accent-2);border-radius:8px;padding:16px 20px}
   .demo{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;font-size:15px}
+  .demo figure{margin:0 0 14px}
+  .demo figure img{display:block;width:100%;height:auto;border-radius:4px}
+  .demo figcaption{font-family:Georgia,serif;font-size:16px;margin:4px 0 12px}
   .demo .unsure{background:#fff1b8;border-bottom:2px dotted #b08900}
   details{margin:0 0 10px}
   summary{cursor:pointer;font-weight:600}
@@ -83,12 +86,16 @@
   <div class="wrap">
     <h2>What you get for each page</h2>
     <div class="demo sans">
-      <p><strong>Transcription</strong> (as written, spelling kept): “… den 14<sup>ten</sup> März 1859 ist geboren … Sohn des Bauern Johann <span class="unsure" title="uncertain: Wenzel / Wendel">Wenzel [?]</span> aus <span class="unsure" title="uncertain: Hohendorf / Hohenhof">Hohendorf [?]</span> …”</p>
-      <p><strong>English translation:</strong> “… on the 14th of March 1859 was born … son of the farmer Johann Wenzel [?] from Hohendorf [?] …”</p>
-      <p><strong>Family facts:</strong> child · birth date · father, occupation · mother · place · godparents · priest – each with a confidence mark and the other possible readings.</p>
+      <figure>
+        <img src="sample/line-1.jpg" width="736" height="52" alt="A line of old German handwriting">
+        <figcaption>Der alte Vater Ritter aber ist auf der Landreise in Texas</figcaption>
+        <img src="sample/line-2.jpg" width="736" height="52" alt="The next line of the same letter">
+        <figcaption>unterweges erkrankt und gestorben. Er konnte zu seinen hier …</figcaption>
+      </figure>
+      <p><strong>English translation:</strong> “Old father Ritter, however, fell ill and died on the way, during the overland journey in Texas.”</p>
+      <p><strong>Family facts:</strong> one row per person and event, with the date, place and relation if the page gives them. Uncertain names are marked, with other possible readings: <span class="unsure">Weigersdorf ?</span> or Weigensdorf, Weigersdorff.</p>
       <p><strong>Your picture beside the text:</strong> when the lines of a page can be separated reliably, as in many letters, each line of your picture is shown with our reading under it, so you can compare them even if you do not know the language. Otherwise the whole picture is added to the PDF.</p>
-      <p class="small">The quotes above illustrate the format and are not from a real record.</p>
-      <p><a href="sample/letter-from-texas-1859.pdf">See a complete real result (PDF)</a>: a letter sent home from Texas in 1859, exactly as the AI read it, mistakes included, with every line of the picture above its reading. For a list of names, see <a href="sample/parish-list-lithuania-1902.pdf">a page of a 1902 parish list from Lithuania (PDF)</a>: 20 of its 26 surnames are exactly right.</p>
+      <p><a href="sample/letter-from-texas-1859.pdf">See the complete result (PDF)</a> these lines come from: a letter sent home from Texas in 1859, exactly as the AI read it, mistakes included, with every line of the picture above its reading. For a list of names, see <a href="sample/parish-list-lithuania-1902.pdf">a page of a 1902 parish list from Lithuania (PDF)</a>: 20 of its 26 surnames are exactly right.</p>
     </div>
   </div>
 </section>
