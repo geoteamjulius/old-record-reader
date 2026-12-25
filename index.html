@@ -22,10 +22,11 @@
   form.up fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}
   form.up fieldset:disabled{opacity:.6}
   form.up label{display:grid;gap:5px;font-size:15px;font-weight:600}
+  form.up label[hidden]{display:none}
   form.up label span{font-weight:400;color:var(--muted)}
   form.up label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
   form.up label.check input{margin-top:5px;width:18px;height:18px;flex:none}
-  form.up input[type=email],form.up input[type=file],form.up select,form.up textarea{width:100%;padding:12px 14px;font:16px/1.4 system-ui,sans-serif;border:1px solid #c9bda9;border-radius:6px;background:#fff;color:var(--ink)}
+  form.up input[type=email],form.up input[type=number],form.up input[type=file],form.up select,form.up textarea{width:100%;padding:12px 14px;font:16px/1.4 system-ui,sans-serif;border:1px solid #c9bda9;border-radius:6px;background:#fff;color:var(--ink)}
   form.up textarea{min-height:64px;resize:vertical}
   form.up button,a.btn{display:inline-block;padding:13px 22px;font:600 16px/1.2 system-ui,sans-serif;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;justify-self:start}
   form.up button:disabled{opacity:.6;cursor:default}
@@ -56,8 +57,11 @@
     <form class="up sans" id="read" data-endpoint="https://script.google.com/macros/s/AKfycbxTrbvJH4HylGjOHfmYzMQFzPbJHY8rAnA5_eS7Vs3ZoWXVlpgUtY_E5cfECPtlCTXp/exec" method="post" novalidate>
       <fieldset disabled>
       <label>Photo or scan of one page
-        <input type="file" name="page" accept="image/*" required>
-        <span>JPG or PNG, taken straight from above in good light. For a PDF, send a screenshot of the page.</span></label>
+        <input type="file" name="page" accept="image/*,application/pdf" required>
+        <span>JPG, PNG or PDF. For a photo: straight from above, in good light.</span></label>
+      <label id="pdfpage" hidden>Which page of the PDF should we read?
+        <input type="number" name="pdfpage" min="1" max="999" value="1">
+        <span>We read this one page. The whole file is sent to us, so leave out pages you do not want to share. Up to 8 MB.</span></label>
       <label>Language, if you know it
         <select name="language"><option>Not sure</option><option>German</option><option>Russian</option><option>Other</option></select></label>
       <label>Family names and villages you already know <span>(optional, helps the reading)</span>
@@ -185,7 +189,9 @@
   var ERR = {
     email: 'Please enter a valid email address.',
     size: 'This picture is too large. Please send a smaller one.',
-    type: 'We could not open this file. Please send a JPG or PNG picture.',
+    type: 'We could not open this file. Please send a JPG or PNG picture, or a PDF.',
+    pdfsize: 'This PDF is larger than 8 MB. Please send only the page you want read, or a picture of it.',
+    pdfpage: 'Please enter the page number as a whole number, for example 1.',
     limit: 'We have reached today\u2019s limit of free pages. Please try again tomorrow.',
     busy: 'Many people are sending pages right now. Please try again in a minute.'
   };
@@ -205,6 +211,32 @@
       img.src = u;
     });
   }
+  // A PDF is sent as it is; we open the chosen page on our side.
+  function isPdf(file) {
+    return file.slice(0, 1024).text().then(function (t) { return t.indexOf('%PDF') !== -1; });
+  }
+  function toBase64(file) {
+    return new Promise(function (ok, fail) {
+      var r = new FileReader();
+      r.onerror = function () { fail(new Error('type')); };
+      r.onload = function () { ok(r.result.split(',')[1]); };
+      r.readAsDataURL(file);
+    });
+  }
+  function prepare(file, page) {
+    return isPdf(file).then(function (pdf) {
+      if (!pdf) return toJpeg(file).then(function (data) { return { type: 'image/jpeg', data: data, note: '' }; });
+      if (file.size > 8 * 1024 * 1024) throw new Error('pdfsize');
+      if (!/^[1-9]\d{0,2}$/.test(page)) throw new Error('pdfpage');
+      return toBase64(file).then(function (data) { return { type: 'application/pdf', data: data, note: '[PDF page ' + page + '] ' }; });
+    });
+  }
+  var row = document.getElementById('pdfpage');
+  f.page.addEventListener('change', function () {
+    var file = f.page.files[0];
+    row.hidden = true; f.pdfpage.value = 1;
+    if (file) isPdf(file).then(function (pdf) { if (f.page.files[0] === file) row.hidden = !pdf; }, function () {});
+  });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var file = f.page.files[0], email = f.email.value.trim();
@@ -212,15 +244,15 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = ERR.email; f.email.focus(); return; }
     if (!f.agree.checked) { msg.textContent = 'Please tick the box to agree to the terms.'; f.agree.focus(); return; }
     set.disabled = true; msg.textContent = 'Sending your page…';
-    toJpeg(file).then(function (data) {
+    prepare(file, f.pdfpage.value.trim()).then(function (p) {
       return fetch(f.getAttribute('data-endpoint'), {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ email: email, language: f.language.value, names: f.names.value, website: f.website.value, agree: true, source: src, type: 'image/jpeg', data: data })
+        body: JSON.stringify({ email: email, language: f.language.value, names: p.note + f.names.value, website: f.website.value, agree: true, source: src, type: p.type, data: p.data })
       });
     }).then(function (r) { if (!r.ok) throw new Error('net'); return r.json(); })
       .then(function (d) {
         if (!d.ok) throw new Error(d.error);
-        f.reset();
+        f.reset(); row.hidden = true;
         msg.textContent = 'Thank you, we have your page' + (d.id ? ' (reference ' + d.id + ')' : '') + '. The result will come to ' + email + ', normally today and at the latest within two days. Please check your spam folder too.';
       })
       .catch(function (err) {
