@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Old Record Reader – read and translate your ancestors' handwriting</title>
-<meta name="description" content="Upload a photo of an old German Kurrent letter or a parish record. Get a transcription, an English translation and a table of family facts, with uncertain names clearly marked. Done by AI. First page free.">
+<meta name="description" content="Upload a photo of an old family letter in German or English, or a parish record. Get a transcription, an English translation and a table of family facts, with uncertain names clearly marked. Done by AI. First page free.">
 <link rel="canonical" href="https://geoteam.app/old-record-reader/">
 <style>
   :root{--ink:#1f1b16;--muted:#5d554b;--paper:#faf7f1;--line:#e4dccd;--accent:#7a3e1d;--accent-2:#f1e6d6}
@@ -55,7 +55,7 @@
   <div class="wrap">
     <div class="brand">Old Record Reader</div>
     <h1>Read your ancestors' handwriting.</h1>
-    <p class="lead">Send a photo of an old letter or a parish record. You get the text in the original language, an English translation, and a table of family facts: names, dates, places, parents and witnesses. Names the AI is not sure about are clearly marked.</p>
+    <p class="lead">Send a photo of an old letter or a parish record. You get the text in the original language, an English translation (or, for a letter in English, a version in modern spelling), and a table of family facts: names, dates, places, parents and witnesses. Names the AI is not sure about are clearly marked.</p>
     <p class="sans"><strong>Your first page is free.</strong> No account, no card, no subscription.</p>
     <form class="up sans" id="read" data-endpoint="https://script.google.com/macros/s/AKfycbxTrbvJH4HylGjOHfmYzMQFzPbJHY8rAnA5_eS7Vs3ZoWXVlpgUtY_E5cfECPtlCTXp/exec" method="post" novalidate>
       <fieldset disabled>
@@ -66,7 +66,7 @@
         <input type="number" name="pdfpage" min="1" max="999" value="1">
         <span>We read this one page. The whole file is sent to us, so leave out pages you do not want to share. Up to 8 MB.</span></label>
       <label>Language, if you know it
-        <select name="language"><option>Not sure</option><option>German</option><option>Russian</option><option>Other</option></select></label>
+        <select name="language"><option>Not sure</option><option>English</option><option>German</option><option>Russian</option><option>Other</option></select></label>
       <label>Family names and villages you already know <span>(optional, helps the reading)</span>
         <textarea name="names" maxlength="1500" placeholder="e.g. Wenzel, Hohendorf"></textarea></label>
       <label>Email for the result
@@ -105,11 +105,12 @@
     <h2>Scripts and records</h2>
     <ul class="langs">
       <li>German Kurrent and Sütterlin: letters (including family letters from World War I), church books, civil records</li>
+      <li>English: family letters from the 1800s, in the writer's own spelling, with a second version in modern spelling</li>
       <li>Russian-language birth, marriage and death records from the Russian Empire, before 1918 (paragraph and table forms)</li>
       <li>Lists of names in Latin letters, such as parish or household lists: every person in a table, with each surname marked for checking</li>
     </ul>
     <p><strong>Surnames in lists are the hardest part.</strong> In our latest test about three out of four were exactly right and the rest were off by one or two letters. That can still turn one real surname into another, so check them against other records.</p>
-    <p>German soldiers' letters and papers from World War II (Feldpost, Soldbuch), Polish civil records and Latin church books written as running text are not fully tested yet. You can send one as your free page: you will see how well it reads before you pay for anything.</p>
+    <p>German soldiers' letters and papers from World War II (Feldpost, Soldbuch), English handwriting from before about 1800, wills and other legal papers, Polish civil records and Latin church books written as running text are not fully tested yet. You can send one as your free page: you will see how well it reads before you pay for anything.</p>
   </div>
 </section>
 
@@ -155,7 +156,7 @@
   <div class="wrap">
     <h2>Questions</h2>
     <details><summary>How accurate is it?</summary>
-      <p>Our latest test (December 2026) used the same automatic process you will get. On two German letters (1859 and 1916) it got 96% and 99% of words right; an earlier version got 81% on a small 1813 microfilm image. Lists of names are harder. On three pages of a 1902 Lithuanian parish list that we had not used before (74 surnames), 77% of surnames were exactly right and 23% were off by one or two letters. On three other pages (84 surnames), where we also gave it surnames from the rest of the parish, 82% were exactly right. None of the misread surnames was shown as certain. All of these pages come from one book, and the letters and the list are published online with transcriptions, so the AI may have seen them before: expect more errors on your own documents. On six Russian-language records (1891–1907) from a teaching site, an earlier version matched 16 of 17 surnames in the published transcription, but misread two patronymics. That handwriting was clear, so expect more errors on difficult pages. We will publish updated numbers as we test more record types.</p>
+      <p>Our latest test (December 2026) used the same automatic process you will get. On two German letters (1859 and 1916) it got 96% and 99% of words right; an earlier version got 81% on a small 1813 microfilm image. On two pages of English letters from the 1860s, by two different writers, it got 98% and 99% of words right. Lists of names are harder. On three pages of a 1902 Lithuanian parish list that we had not used before (74 surnames), 77% of surnames were exactly right and 23% were off by one or two letters. On three other pages (84 surnames), where we also gave it surnames from the rest of the parish, 82% were exactly right. None of the misread surnames was shown as certain. The list pages all come from one book, and the letters and the list are published online with transcriptions, so the AI may have seen them before: expect more errors on your own documents. On six Russian-language records (1891–1907) from a teaching site, an earlier version matched 16 of 17 surnames in the published transcription, but misread two patronymics. That handwriting was clear, so expect more errors on difficult pages. We will publish updated numbers as we test more record types.</p>
     </details>
     <details><summary>What happens to my images?</summary>
       <p>They are used only to make your result and are deleted from our systems about 30 days after you send them. We do not sell them. The AI reading is done by Anthropic, and the form and email run on Google. Details are in the <a href="terms.html#privacy">privacy notice</a>.</p>
