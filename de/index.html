@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alte deutsche Handschrift lesen lassen: Kurrent und Sütterlin – Old Record Reader</title>
+<meta name="description" content="Foto eines alten Briefs hochladen und den Text in heutigen Buchstaben als PDF bekommen. Für Kurrent und Sütterlin, gelesen von einer KI, unsichere Namen sind markiert. Die erste Seite ist kostenlos, ohne Konto.">
+<link rel="canonical" href="https://geoteam.app/old-record-reader/de/">
+<link rel="alternate" hreflang="de" href="https://geoteam.app/old-record-reader/de/">
+<link rel="alternate" hreflang="en" href="https://geoteam.app/old-record-reader/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Old Record Reader">
+<meta property="og:url" content="https://geoteam.app/old-record-reader/de/">
+<meta property="og:title" content="Alte deutsche Handschrift lesen lassen: Kurrent und Sütterlin – Old Record Reader">
+<meta property="og:description" content="Foto eines alten Briefs hochladen und den Text in heutigen Buchstaben als PDF bekommen. Für Kurrent und Sütterlin, gelesen von einer KI, unsichere Namen sind markiert. Die erste Seite ist kostenlos, ohne Konto.">
+<meta property="og:image" content="https://geoteam.app/old-record-reader/sample/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--ink:#1f1b16;--muted:#5d554b;--paper:#faf7f1;--line:#e4dccd;--accent:#7a3e1d;--accent-2:#f1e6d6}
+  *{box-sizing:border-box}
+  body{margin:0;font:17px/1.6 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+  .brand{font:600 14px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:40px;line-height:1.15;margin:16px 0 12px}
+  h2{font-size:26px;margin:0 0 12px}
+  section{padding:36px 0;border-bottom:1px solid var(--line)}
+  p.lead{font-size:20px;color:var(--muted);margin:0 0 24px}
+  .sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  form.up{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:8px 0}
+  form.up fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}
+  form.up fieldset:disabled{opacity:.6}
+  form.up label{display:grid;gap:5px;font-size:15px;font-weight:600}
+  form.up label[hidden]{display:none}
+  form.up label span{font-weight:400;color:var(--muted)}
+  form.up label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  form.up label.check input{margin-top:5px;width:18px;height:18px;flex:none}
+  form.up input[type=email],form.up input[type=number],form.up input[type=file],form.up select,form.up textarea{width:100%;padding:12px 14px;font:16px/1.4 system-ui,sans-serif;border:1px solid #c9bda9;border-radius:6px;background:#fff;color:var(--ink)}
+  form.up textarea{min-height:64px;resize:vertical}
+  form.up button,a.btn{display:inline-block;padding:13px 22px;font:600 16px/1.2 system-ui,sans-serif;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;justify-self:start}
+  form.up button:disabled{opacity:.6;cursor:default}
+  form.up :focus-visible,a.btn:focus-visible{outline:3px solid #d9a066;outline-offset:2px}
+  .small{font-size:14px;color:var(--muted)}
+  .msg{font-size:15px;min-height:1.4em;margin:4px 0 0}
+  ul.langs{padding-left:20px;margin:0}
+  ol.steps{padding-left:22px}
+  table{border-collapse:collapse;width:100%;max-width:420px}
+  td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .note{background:var(--accent-2);border-radius:8px;padding:16px 20px}
+  .demo{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;font-size:15px}
+  .demo figure{margin:0 0 14px}
+  .demo figure img{display:block;width:100%;height:auto;border-radius:4px}
+  .demo figcaption{font-family:Georgia,serif;font-size:16px;margin:4px 0 12px}
+  .demo .unsure{background:#fff1b8;border-bottom:2px dotted #b08900}
+  details{margin:0 0 10px}
+  summary{cursor:pointer;font-weight:600}
+  footer{padding:28px 0 48px;font-size:14px;color:var(--muted)}
+  a{color:var(--accent)}
+  @media (max-width:520px){h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">Old Record Reader</div>
+    <h1>Alte Briefe wieder lesen können.</h1>
+    <p class="lead">Senden Sie ein Foto eines alten deutschen Briefs oder einer Kirchenbuchseite. Sie bekommen den Text Zeile für Zeile in heutigen Buchstaben. Namen, bei denen die KI unsicher ist, sind deutlich markiert.</p>
+    <p class="sans"><strong>Die erste Seite ist kostenlos.</strong> Kein Konto, keine Karte, kein Abo. <a href="#beispiel">Erst ein Beispiel ansehen</a>.</p>
+    <form class="up sans" id="read" data-endpoint="https://script.google.com/macros/s/AKfycbxTrbvJH4HylGjOHfmYzMQFzPbJHY8rAnA5_eS7Vs3ZoWXVlpgUtY_E5cfECPtlCTXp/exec" method="post" novalidate>
+      <fieldset disabled>
+      <label>Foto oder Scan einer Seite
+        <input type="file" name="page" accept="image/*,application/pdf" required>
+        <span>JPG, PNG oder PDF. Beim Fotografieren: gerade von oben, bei gutem Licht.</span></label>
+      <label id="pdfpage" hidden>Welche Seite des PDFs sollen wir lesen?
+        <input type="number" name="pdfpage" min="1" max="999" value="1">
+        <span>Wir lesen diese eine Seite. Übertragen wird die ganze Datei; lassen Sie also Seiten weg, die Sie nicht teilen möchten. Höchstens 8 MB.</span></label>
+      <label>Sprache des Dokuments
+        <select name="language"><option value="German">Deutsch</option><option value="Not sure">Weiß ich nicht</option><option value="Russian">Russisch</option><option value="English">Englisch</option><option value="Other">Andere</option></select></label>
+      <label>Familiennamen und Orte, die Sie schon kennen <span>(freiwillig, hilft beim Lesen)</span>
+        <textarea name="names" maxlength="1500" placeholder="z. B. Wenzel, Hohendorf"></textarea></label>
+      <label>E-Mail-Adresse für das Ergebnis
+        <input type="email" name="email" placeholder="name@beispiel.de" autocomplete="email" required></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="agree" required><span>Ich darf diese Seite weitergeben und stimme den <a href="../terms.html">Bedingungen</a> zu, auch dem Lesen durch eine KI, wie in der <a href="../terms.html#privacy">Datenschutzerklärung</a> beschrieben (beide auf Englisch).</span></label>
+      <button type="submit">Meine Seite kostenlos lesen</button>
+      </fieldset>
+    </form>
+    <p class="msg sans" role="status">Das Formular braucht JavaScript. Bitte schalten Sie es ein und laden Sie die Seite neu.</p>
+    <p class="small sans">Das Ergebnis kommt als PDF per E-Mail, normalerweise am selben Tag, spätestens in zwei Tagen. Eine kostenlose Seite pro Person.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2 id="beispiel">So sieht das Ergebnis aus</h2>
+    <div class="demo sans">
+      <figure>
+        <img src="../sample/line-1.jpg" width="736" height="52" alt="Eine Zeile in Kurrentschrift">
+        <figcaption>Der alte Vater Ritter aber ist auf der Landreise in Texas</figcaption>
+        <img src="../sample/line-2.jpg" width="736" height="52" alt="Die nächste Zeile desselben Briefs">
+        <figcaption>unterweges erkrankt und gestorben. Er konnte zu seinen hier …</figcaption>
+      </figure>
+      <p><strong>Ihr Bild neben dem Text:</strong> Lassen sich die Zeilen sicher trennen, steht jede Zeile Ihres Bildes über unserer Lesung. So können Sie alles selbst prüfen.</p>
+      <p><strong>Unsichere Namen</strong> sind markiert, mit anderen möglichen Lesarten: <span class="unsure">Weigersdorf ?</span> oder Weigensdorf, Weigersdorff.</p>
+      <p><strong>Gut zu wissen:</strong> Unser Dienst ist international. Überschriften und Hinweise im PDF sind auf Englisch, und zum deutschen Text gehört immer eine englische Übersetzung. Praktisch, wenn Verwandte in Amerika mitlesen.</p>
+      <p><a href="../sample/letter-from-texas-1859.pdf">Das ganze Ergebnis ansehen (PDF)</a>: ein Brief aus Texas von 1859, genau so, wie die KI ihn gelesen hat, mit allen Fehlern.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Wie genau ist das?</h2>
+    <p>In unserem letzten Test (Dezember 2026) hat die KI bei einem Brief aus dem Jahr 1859 rund 96 % der Wörter richtig gelesen, bei einem Brief aus dem Jahr 1916 rund 99 %. Beide Briefe stehen mit Abschrift im Internet; die KI kann sie also schon gekannt haben. Rechnen Sie bei Ihren eigenen Seiten mit mehr Fehlern.</p>
+    <ul>
+      <li>Das Lesen übernimmt eine KI (Claude von Anthropic), kein Mensch.</li>
+      <li>Namen und Orte sind am schwierigsten. Bitte prüfen Sie sie nach.</li>
+      <li>Feldpost und Soldbücher aus dem Zweiten Weltkrieg haben wir noch nicht richtig getestet. Probieren Sie es mit der kostenlosen Seite aus.</li>
+      <li>Es ist keine beglaubigte Abschrift oder Übersetzung.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Preise</h2>
+    <table class="sans">
+      <tr><th>Erste Seite</th><td>kostenlos</td></tr>
+      <tr><th>1 Seite</th><td>9 US-Dollar &nbsp; <a href="https://buy.stripe.com/bJecN5d3a8CX3Ukgb76wE03">Mit Karte zahlen</a></td></tr>
+      <tr><th>5 Seiten</th><td>29 US-Dollar &nbsp; <a href="https://buy.stripe.com/cNi00jbZ63iD8aAf736wE02">Mit Karte zahlen</a></td></tr>
+      <tr><th>20 Seiten</th><td>89 US-Dollar &nbsp; <a href="https://buy.stripe.com/cNi4gzd3a9H1duUe2Z6wE01">Mit Karte zahlen</a></td></tr>
+    </table>
+    <p class="small sans">Kein Abo. Auf der Bezahlseite können Sie auch in Euro zahlen. Nicht zufrieden mit einer Seite? Wir erstatten sie.</p>
+    <p class="sans"><strong>Beginnen Sie mit der kostenlosen Seite.</strong> Wenn Ihnen das Ergebnis gefällt, zahlen Sie weitere Seiten mit Karte und schicken die Bilder an <a href="mailto:support@geoteam.app">support@geoteam.app</a>, von derselben E-Mail-Adresse wie beim Bezahlen. Eine E-Mail darf höchstens 15 MB groß sein, das sind etwa drei bis vier Handyfotos; bei mehr Bildern schicken Sie bitte mehrere E-Mails. Sie können uns auf Deutsch schreiben.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Selbst lesen lernen</h2>
+    <p>Zum Ausdrucken, kostenlos: das <a href="suetterlin-alphabet.html">Sütterlin-Alphabet</a> und das <a href="kurrentschrift-alphabet.html">Kurrentschrift-Alphabet</a> als Tabelle.</p>
+    <p><a class="btn" href="#read">Meine Seite kostenlos lesen</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Old Record Reader ist ein Dienst von MB Geoteam (Geoteam, MB), Registernummer 307156072 im litauischen Register der juristischen Personen, USt-IdNr. LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Litauen. E-Mail: <a href="mailto:support@geoteam.app">support@geoteam.app</a>.</p>
+    <p><a href="../" hreflang="en">English version</a> · <a href="../contact.html">Kontakt (englisch)</a> · <a href="../terms.html">Bedingungen (englisch)</a> · <a href="../terms.html#privacy">Datenschutz (englisch)</a></p>
+  </div>
+</footer>
+
+<script>
+// Upload form. The picture is shrunk in the browser, then sent to our own Google Apps Script, which emails it to us.
+// ?src=... in our own ad links tells us which ad led to an upload. Read from the address only; nothing is stored on the visitor's device.
+(function () {
+  var f = document.getElementById('read'), msg = f.nextElementSibling, set = f.querySelector('fieldset');
+  var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+  if (!/^[a-z0-9-]{1,20}$/.test(src)) src = 'de';
+  set.disabled = false; msg.textContent = '';
+  var ERR = {
+    email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+    size: 'Das Bild ist zu groß. Bitte senden Sie ein kleineres.',
+    type: 'Wir konnten die Datei nicht öffnen. Bitte senden Sie ein Bild (JPG oder PNG) oder ein PDF.',
+    pdfsize: 'Das PDF ist größer als 8 MB. Bitte senden Sie nur die gewünschte Seite oder ein Bild davon.',
+    pdfpage: 'Bitte geben Sie die Seite als ganze Zahl ein, zum Beispiel 1.',
+    limit: 'Für heute sind alle kostenlosen Seiten vergeben. Bitte versuchen Sie es morgen wieder.',
+    busy: 'Gerade senden viele Menschen Seiten. Bitte versuchen Sie es in einer Minute noch einmal.'
+  };
+  function toJpeg(file) {
+    return new Promise(function (ok, fail) {
+      var u = URL.createObjectURL(file), img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(u); fail(new Error('type')); };
+      img.onload = function () {
+        var k = Math.min(1, 4000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        if (Math.max(c.width, c.height) < 600) return fail(new Error('small'));
+        ok(c.toDataURL('image/jpeg', 0.88).split(',')[1]);
+      };
+      img.src = u;
+    });
+  }
+  // A PDF is sent as it is; we open the chosen page on our side.
+  function isPdf(file) {
+    return file.slice(0, 1024).text().then(function (t) { return t.indexOf('%PDF') !== -1; });
+  }
+  function toBase64(file) {
+    return new Promise(function (ok, fail) {
+      var r = new FileReader();
+      r.onerror = function () { fail(new Error('type')); };
+      r.onload = function () { ok(r.result.split(',')[1]); };
+      r.readAsDataURL(file);
+    });
+  }
+  function prepare(file, page) {
+    return isPdf(file).then(function (pdf) {
+      if (!pdf) return toJpeg(file).then(function (data) { return { type: 'image/jpeg', data: data, note: '' }; });
+      if (file.size > 8 * 1024 * 1024) throw new Error('pdfsize');
+      if (!/^[1-9]\d{0,2}$/.test(page)) throw new Error('pdfpage');
+      return toBase64(file).then(function (data) { return { type: 'application/pdf', data: data, note: '[PDF page ' + page + '] ' }; });
+    });
+  }
+  var row = document.getElementById('pdfpage');
+  f.page.addEventListener('change', function () {
+    var file = f.page.files[0];
+    row.hidden = true; f.pdfpage.value = 1;
+    if (file) isPdf(file).then(function (pdf) { if (f.page.files[0] === file) row.hidden = !pdf; }, function () {});
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var file = f.page.files[0], email = f.email.value.trim();
+    if (!file) { msg.textContent = 'Bitte wählen Sie ein Foto Ihrer Seite aus.'; f.page.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = ERR.email; f.email.focus(); return; }
+    if (!f.agree.checked) { msg.textContent = 'Bitte setzen Sie das Häkchen bei den Bedingungen.'; f.agree.focus(); return; }
+    set.disabled = true; msg.textContent = 'Ihre Seite wird gesendet …';
+    prepare(file, f.pdfpage.value.trim()).then(function (p) {
+      return fetch(f.getAttribute('data-endpoint'), {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ email: email, language: f.language.value, names: p.note + f.names.value, website: f.website.value, agree: true, source: src, type: p.type, data: p.data })
+      });
+    }).then(function (r) { if (!r.ok) throw new Error('net'); return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.error);
+        f.reset(); row.hidden = true;
+        msg.textContent = 'Danke, Ihre Seite ist angekommen' + (d.id ? ' (Nummer ' + d.id + ')' : '') + '. Das Ergebnis kommt an ' + email + ', normalerweise noch heute, spätestens in zwei Tagen. Bitte sehen Sie auch im Spam-Ordner nach.';
+      })
+      .catch(function (err) {
+        msg.textContent = err.message === 'small' ? 'Das Bild ist zu klein zum Lesen. Bitte senden Sie ein schärferes Foto der ganzen Seite.'
+          : ERR[err.message] || 'Etwas ist schiefgegangen, Ihre Seite wurde nicht gesendet. Bitte versuchen Sie es später noch einmal.';
+      })
+      .finally(function () { set.disabled = false; msg.scrollIntoView({ block: 'nearest' }); });
+  });
+})();
+</script>
+</body>
+</html>
